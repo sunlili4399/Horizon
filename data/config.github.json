@@ -1,16 +1,22 @@
 {
   "ai": {
-    "provider": "gemini",
-    "model": "gemini-3-flash-preview",
-    "api_key_env": "GOOGLE_API_KEY",
+    "provider": "openai",
+    "model": "glm-4.7-flash",
+    "api_key_env": "ZHIPU_API_KEY",
+    "base_url": "https://open.bigmodel.cn/api/paas/v4/",
     "temperature": 0.3,
     "max_tokens": 4096,
-    "throttle_sec": 4.5,
+    "throttle_sec": 2,
     "languages": [
       "zh"
     ],
     "analysis_concurrency": 1,
-    "enrichment_concurrency": 1
+    "enrichment_concurrency": 1,
+    "extra_body": {
+      "thinking": {
+        "type": "disabled"
+      }
+    }
   },
   "processing": {
     "profiles_dir": "profiles",
@@ -43,13 +49,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 8,
-    "profile_order": [
-      "tech-news"
-    ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": 3
+    "max_items": 8
   },
   "webhook": {
     "enabled": false
